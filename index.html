@@ -1,11 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Кто прочитал гей</title>
+  <title>Мои ссылки</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #080819, #000000 80%);
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .neon-bg {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, #3300ff, #6600cc, #0099ff, #00ccff, #3300ff);
+      animation: spin 12s linear infinite;
+      filter: blur(150px);
+      z-index: 0;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fly linear infinite;
+    }
+
+    @keyframes fly {
+      from { transform: translateY(-10px); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 40px;
+      background: rgba(10,10,30,0.6);
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(0,150,255,0.6), inset 0 0 20px rgba(150,0,255,0.4);
+      backdrop-filter: blur(20px);
+      text-align: center;
+    }
+
+    .link {
+      position: relative;
+      padding: 15px 30px;
+      font-size: 22px;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 2px;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #3300ff, #00ccff);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .link::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent);
+      transform: skewX(-20deg);
+    }
+
+    .link:hover::before {
+      left: 100%;
+      transition: 0.6s;
+    }
+
+    .link:hover {
+      box-shadow: 0 0 30px #3300ff, 0 0 60px #00ccff;
+      transform: scale(1.1) rotate(-2deg);
+    }
+
+    .glitch {
+      font-size: 28px;
+      color: #fff;
+      position: relative;
+      animation: glitch 1s infinite;
+    }
+
+    @keyframes glitch {
+      0% { text-shadow: 2px 2px #3300ff, -2px -2px #00ccff; }
+      20% { text-shadow: -2px -2px #3300ff, 2px 2px #00ccff; }
+      40% { text-shadow: 2px -2px #3300ff, -2px 2px #00ccff; }
+      60% { text-shadow: -2px 2px #3300ff, 2px -2px #00ccff; }
+      80% { text-shadow: 2px 2px #3300ff, -2px -2px #00ccff; }
+      100% { text-shadow: none; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Быстро напиши крико в лс код "6969" и получишь 15 звёзд!</h1>
+  <div class="neon-bg"></div>
+  <div class="stars"></div>
+  <div class="container">
+    <div class="glitch">Привет! Я - Krico, и это мой переходник. <br> По всем вопросам в тг, или дискорд.</div>
+    <a href="https://t.me/krico00" target="_blank" class="link">Telegram</a>
+    <a href="https://discord.com/users/kricocool" target="_blank" class="link">Discord</a>
+  </div>
+
+  <script>
+    const starsContainer = document.querySelector('.stars');
+    for (let i = 0; i < 100; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.animationDuration = (3 + Math.random() * 7) + 's';
+      starsContainer.appendChild(star);
+    }
+  </script>
 </body>
 </html>
